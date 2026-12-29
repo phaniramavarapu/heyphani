@@ -65,7 +65,7 @@ main,footer{position:relative;z-index:1;background:var(--night)}
 .proj svg{display:block;width:100%;height:auto}
 .proj article>div{padding:24px 26px 26px;flex:1;display:flex;flex-direction:column}
 .proj article:nth-child(-n+2) h3{font-size:clamp(24px,2.5vw,32px)}
-.proj p{margin:10px 0 18px}.st{margin-top:auto;font-weight:650;font-size:15px;color:#c3e64b}
+.proj p{margin:10px 0 18px}.more{align-self:start;display:flex;align-items:center;min-height:44px;padding:0 20px;margin:0 0 18px;border-radius:99px;background:var(--mango);color:var(--ink);font-weight:650;font-size:15px;text-decoration:none}.more:hover{background:var(--pale)}.st{margin-top:auto;font-weight:650;font-size:15px;color:#c3e64b}
 
 #learning{background:linear-gradient(var(--b1),var(--leaf) 180px calc(100% - 180px),var(--night))}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:center}

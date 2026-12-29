@@ -1,0 +1,32 @@
+/* The Daily Brief page. Colours, type and the menu come from ../site.css */
+nav a.on{background:var(--mango)}
+#who>a{display:flex;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;background:var(--mango);color:var(--ink);font:650 15px/1 "Space Grotesk",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+#who>a:hover{background:var(--pale)}
+h1{font-size:clamp(46px,6.2vw,92px);white-space:normal}
+h2{max-width:20ch}
+.open{padding:clamp(110px,15vh,170px) max(5vw,18px) clamp(40px,5vw,70px)}
+.open .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:center}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--trk)}
+figcaption{margin-top:12px;font-size:15px;color:var(--soft)}
+.lift{background:linear-gradient(var(--night),var(--leaf) 180px calc(100% - 180px),var(--night))}
+.ask li{font-size:clamp(28px,4.6vw,60px);font-weight:700;letter-spacing:-.025em;line-height:1.12;padding:.34em 0;color:#81796e;transition:color .45s}
+.ask li.on{color:var(--hi)}
+.story{margin:clamp(36px,5vw,64px) 0 0;display:grid;gap:10px}
+.story>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:6px 32px;align-items:baseline;padding:24px 28px;border-radius:20px;background:var(--card)}
+.story dt{font-weight:650;color:var(--hot)}
+.story dd{margin:0;max-width:62ch}
+.story .big{font-size:clamp(26px,3.2vw,42px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.story .hot{background:var(--mango);color:var(--ink)}.story .hot dt{color:inherit}
+.steps{list-style:none;counter-reset:n;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.steps li{counter-increment:n;border-top:4px solid var(--trk);padding-top:20px}
+.steps li::before{content:counter(n);display:block;font-size:44px;font-weight:700;line-height:1;color:var(--hot);margin-bottom:16px}
+.steps p,.bugs p{margin-top:10px;color:var(--soft)}
+.count{margin-top:clamp(40px,5vw,64px);max-width:none;font-size:clamp(20px,2.2vw,28px)}
+.count b{font-size:1.9em;font-weight:700;letter-spacing:-.03em;color:var(--hot)}
+.bugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(36px,5vw,64px)}
+.bugs article{padding:28px;border-radius:28px;background:var(--card)}
+.bugs h3{font-size:clamp(22px,2.2vw,28px)}
+.end{padding-top:clamp(50px,6vw,90px)}
+@media(max-width:960px){.bugs{grid-template-columns:minmax(0,1fr)}.open .in{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){figure img{aspect-ratio:.968;object-fit:cover;object-position:left top}.steps,.bugs,.story>div{grid-template-columns:minmax(0,1fr)}#who>a{padding:0 18px}}
