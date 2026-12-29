@@ -13,6 +13,9 @@ if (window.top !== window.self) gate(el('p', {}, 'Open this page in its own tab.
 else if (!firebaseConfig) gate(el('h1', {}, 'Private area'), el('p', {}, 'Sign-in is not switched on yet.'), home());
 else start();
 
+// Tells the public page's menu, in this browser only, which links to show. It grants no access.
+const note = own => { try { own ? localStorage.setItem('signed-in', '1') : localStorage.removeItem('signed-in'); } catch {} };
+
 function start() {
   const fb = initializeApp(firebaseConfig);
   const auth = getAuth(fb), db = getFirestore(fb);
@@ -31,14 +34,14 @@ function start() {
   onAuthStateChanged(auth, async user => {
     const mine = ++turn;
     cache = new Map();
-    if (!user) return signedOut();
+    if (!user) { note(false); return signedOut(); }
     gate(el('p', {}, 'Opening your private area…'));
     try {
       await load('running');
-      if (mine === turn) signedIn();
+      if (mine === turn) { note(true); signedIn(); }
     } catch (e) {
       if (mine !== turn) return;
-      if (e.code === 'permission-denied') refused(user);
+      if (e.code === 'permission-denied') { note(false); refused(user); }
       else gate(el('h1', {}, 'Could not load your items'), el('p', {}, 'Check your connection, then try again.'),
         el('button', { class: 'main', onclick: () => location.reload() }, 'Try again'), leave());
     }
