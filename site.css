@@ -93,7 +93,7 @@ ul{list-style:none;margin:clamp(32px,5vw,60px) 0 0;padding:0}
 #contact{background:var(--b1);color:var(--pale);overflow:hidden;min-height:min(86svh,760px);display:grid;align-items:center}
 #contact .in{width:100%;position:relative}
 #contact h2{font-size:clamp(52px,10vw,140px);font-weight:800;letter-spacing:-.045em;line-height:.98}
-#disc{position:absolute;width:min(78vw,820px);aspect-ratio:1;border-radius:50%;background:var(--mango);right:-8vw;top:34%}
+#disc{position:absolute;width:min(78vw,820px);aspect-ratio:1;border-radius:50%;background:var(--leaf);right:-8vw;top:34%}
 .btn{display:inline-flex;align-items:center;min-height:60px;padding:0 32px;margin-top:32px;border-radius:99px;background:var(--mango);color:var(--ink);text-decoration:none;font-weight:650;font-size:18px;transition:background .25s,scale .5s var(--out)}
 .btn:hover{background:var(--pale);scale:1.05}
 footer{padding:22px max(5vw,18px);font-size:15px;color:var(--soft)}
