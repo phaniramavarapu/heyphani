@@ -70,12 +70,12 @@ main,footer{position:relative;z-index:1;background:var(--night)}
 #learning{background:var(--light);color:var(--ink)}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:center}
 .two p+p{margin-top:16px}
-.lay{position:relative;border-radius:16px;background:#ceccca;overflow:hidden;margin-bottom:10px;min-height:78px;display:grid;align-content:center;padding:12px 20px}
-.lay i{position:absolute;inset:0;width:var(--w);background:#b6b3af;border-radius:16px;transform-origin:left}
-.lay.on i{background:var(--leaf) repeating-linear-gradient(115deg,#0000 0 22px,#3d3934 22px 44px)}
-.lay.on{color:var(--pale);background:#3a3631}
-.lay b,.lay span{position:relative}.lay b{font-size:18px;line-height:1.25;font-weight:700}.lay span{font-size:15px}
-.note{font-size:15px;margin-top:16px}
+#lay{list-style:none;margin:0;padding:0;counter-reset:n}
+.lay{counter-increment:n;position:relative;border-radius:16px;background:#d9d7d5;overflow:hidden;margin-bottom:10px;display:grid;grid-template-columns:46px minmax(0,1fr);padding:16px 22px 18px 20px;transition:translate .5s var(--out)}
+.lay:last-child{margin-bottom:0}.lay:hover{translate:-8px 0}
+.lay::before{content:counter(n);position:relative;z-index:1;grid-row:span 2;font-size:34px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.lay i{position:absolute;inset:0;background:#c6c3c0;border-radius:16px;transform-origin:left}
+.lay h3,.lay p{position:relative;grid-column:2;margin:0}.lay h3{font-size:20px}.lay p{font-size:16px;line-height:1.45;margin-top:5px}
 
 ul{list-style:none;margin:clamp(32px,5vw,60px) 0 0;padding:0}
 #writing li{font-size:clamp(23px,3.7vw,46px);font-weight:700;font-stretch:112%;letter-spacing:-.025em;line-height:1.14;padding:.42em 0;color:#81796e;transition:color .45s,translate .6s var(--out)}
@@ -103,8 +103,6 @@ footer{padding:22px max(5vw,18px);font-size:15px;color:var(--soft)}
 .pre .w{transform:translateY(.7em) rotate(5deg);opacity:.1}
 .up{transition:transform 1s var(--out) calc(var(--i,0)*90ms)}.up.pre{transform:translateY(70px)}
 .lay i{transition:transform 1.3s var(--out) calc(var(--i)*110ms)}.pre .lay i{transform:scaleX(0)}
-.go .lay.on i{animation:stripe 1.6s linear infinite}@keyframes stripe{to{background-position:48.54px 0}}
-.go .lay.on i{background-size:48.54px 100%;background-image:linear-gradient(115deg,#0000 0 50%,#3d3934 50% 100%);background-image:repeating-linear-gradient(90deg,#0000 0 24.27px,#3d3934 24.27px 48.54px)}
 .proj g,.proj path,.proj rect,.proj circle{transform-box:view-box}
 .go .boom{animation:boom 6s ease-in-out infinite}.go .stick{animation:stick 6s ease-in-out infinite}
 @keyframes boom{0%,100%{transform:rotate(4deg)}45%,60%{transform:rotate(-13deg)}}
