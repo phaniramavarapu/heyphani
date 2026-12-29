@@ -70,7 +70,7 @@ async function running(load) {
   }
   pick(i);
   return [el('h1', {}, 'Marathon plan'), banner(next(plan)),
-    el('section', {}, el('p', { class: 'soft small' }, 'Long run each week. Races are in orange. Pick a bar to see that week.'), el('div', { class: 'bars' }, bars)),
+    el('section', {}, el('p', { class: 'soft small' }, 'Long run each week. Races are in white. Pick a bar to see that week.'), el('div', { class: 'bars' }, bars)),
     el('section', {}, title, dates, list, el('div', { class: 'row' }, back, on)),
     el('section', {}, el('h2', {}, 'The full plan'), sections(plan.doc))];
 }

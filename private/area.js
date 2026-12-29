@@ -1,6 +1,6 @@
 // Signing in, and the owner's tabs inside the main page.
 import { blocked, onUser, signIn, signOut, load as fetchItem, save } from './backend.js';
-import { el, screens } from './views.js?v=2';
+import { el, screens } from './views.js?v=3';
 import { readUpload } from './content.js';
 
 // view: where a tab is drawn. title: its heading. panel: the sign-in box. page: what the main page does when something changes.
