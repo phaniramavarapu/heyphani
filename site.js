@@ -3,13 +3,6 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],roo
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,{sin,cos,PI}=Math;
 let moving=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 root.classList.toggle('go',moving);if(!moving)root.style.scrollBehavior='auto';
-const D=(y,m,d)=>new Date(y,m-1,d),now=new Date(),today=D(now.getFullYear(),now.getMonth()+1,now.getDate());
-
-/* text that comes from dates */
-const L=[["How an LLM works",40,"28 Oct to 6 Dec",D(2026,10,28),D(2026,12,6)],["How an LLM is built and adapted",36,"7 Dec to 11 Jan",D(2026,12,7),D(2027,1,11)],["How an LLM is used well",38,"12 Jan to 18 Feb",D(2027,1,12),D(2027,2,18)],["Agentic, multimodal and production AI",40,"19 Feb to 30 Mar",D(2027,2,19),D(2027,3,30)],["Responsible AI and the research frontier",21,"31 Mar to 20 Apr",D(2027,3,31),D(2027,4,20)]];
-$('#lay').innerHTML=L.map((l,i)=>{const on=today>=l[3]&&today<=l[4];return`<div class="lay${on?' on':''}" style="--i:${i}"><i style="--w:${l[1]/40*100}%"></i><b>${l[0]}</b><span>${l[1]} hours, ${l[2]}${on?'. In my plan now':''}</span></div>`}).join('');
-
-
 /* the runner, used in the 10K race */
 const runner=(c,x,y,s,f,o={})=>{ // feet at x,y; s = height; f = stride phase
   const leg=s*.25,run=o.cheer?0:1,hip=[x,y-s*.47-Math.abs(cos(f))*s*.045*run],lean=.17*run,neck=[hip[0]+sin(lean)*s*.33,hip[1]-cos(lean)*s*.33];
