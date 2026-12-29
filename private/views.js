@@ -17,7 +17,7 @@ const plus = (s, n) => { const d = at(s); d.setDate(d.getDate() + n); return iso
 const nice = (s, o = { weekday: 'long', day: 'numeric', month: 'long' }) => at(s).toLocaleDateString('en-GB', o);
 const short = s => nice(s, { weekday: 'short', day: 'numeric', month: 'short' });
 const today = () => iso(new Date());
-const empty = what => el('p', { class: 'soft' }, `No ${what} saved yet. Open Update to add it.`);
+const empty = what => el('p', { class: 'soft' }, `No ${what} saved yet. Open Account, then Update content, to add it.`);
 
 /* documents: blocks are ['h3',text] ['p',inline] ['ul',items] ['table',head,rows]; inline is text or ['strong',text] */
 const inline = x => (Array.isArray(x) ? x : [x]).map(p => Array.isArray(p) ? el(p[0] === 'em' ? 'em' : 'strong', {}, p[1]) : p);
@@ -70,7 +70,7 @@ async function running(load) {
   }
   pick(i);
   return [el('h1', {}, 'Marathon plan'), banner(next(plan)),
-    el('section', {}, el('p', { class: 'soft small' }, 'Long run each week. Races are in coral. Pick a bar to see that week.'), el('div', { class: 'bars' }, bars)),
+    el('section', {}, el('p', { class: 'soft small' }, 'Long run each week. Races are in orange. Pick a bar to see that week.'), el('div', { class: 'bars' }, bars)),
     el('section', {}, title, dates, list, el('div', { class: 'row' }, back, on)),
     el('section', {}, el('h2', {}, 'The full plan'), sections(plan.doc))];
 }
@@ -94,7 +94,7 @@ async function news(load) {
   };
   const day = date => fill(async () => {
     const m = await load(`news-${date.slice(0, 7)}`), d = m.days.find(x => x.date === date), reads = m.reads.filter(r => r.d === date);
-    return [el('h2', {}, d.label), el('p', {}, d.big), el('div', {}, d.cards.map(c => card({ ...c, topicName: topic[c.topic] || c.topic }))),
+    return [el('h2', {}, d.label), el('p', {}, d.big), el('div', { class: 'cards' }, d.cards.map(c => card({ ...c, topicName: topic[c.topic] || c.topic }))),
       el('div', {},
         folded('Longer reads', reads.map(r => el('details', {}, el('summary', {}, r.title), el('div', { class: 'body' }, el('p', {}, r.gist),
           r.secs.map(s => el('p', {}, el('strong', {}, `${s[0]}: `), s[1])), el('p', { class: 'soft small' }, [r.p, r.pg, r.conf].filter(Boolean).join(', ')))))),
@@ -144,7 +144,8 @@ async function overview(load) {
   const go = (hash, t) => el('div', {}, el('button', { onclick: () => { location.hash = hash; } }, t));
   return [el('h1', {}, nice(today())), run ? banner(next(run)) : empty('training plan'), el('div', { class: 'two' },
     el('section', { class: 'stack' }, el('h2', {}, 'News'), latest ? [el('p', { class: 'soft' }, `Latest edition: ${latest.label}`), el('p', {}, latest.big), el('ul', { class: 'plain' }, latest.cards.slice(0, 4).map(c => el('li', {}, c.title))), go('news', 'Read the brief')] : empty('news brief')),
-    el('section', { class: 'stack' }, prep ? [progress(prep, 'Preparation'), go('preparation', 'Open the roadmap')] : [el('h2', {}, 'Preparation'), empty('preparation plan')]))];
+    el('section', { class: 'stack' }, prep ? [progress(prep, 'Preparation'), go('my-prep', 'Open the roadmap')] : [el('h2', {}, 'Preparation'), empty('preparation plan')]))];
 }
 
-export const screens = { Today: overview, Running: running, News: news, Preparation: preparation };
+// Named by the address of each tab in the main page.
+export const screens = { today: overview, news, 'my-prep': preparation, 'my-training': running };
